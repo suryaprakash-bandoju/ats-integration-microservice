@@ -1,0 +1,96 @@
+{
+  "C:\\Users\\HP\\.vscode\\projects\\ATS Integration Microservice\\ATS\\serverless.yml": {
+    "versionFramework": "4.33.0",
+    "servicePath": "C:\\Users\\HP\\.vscode\\projects\\ATS Integration Microservice\\ATS\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "ats-integration-microservice",
+      "frameworkVersion": "4",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.9",
+        "environment": {
+          "BREEZY_API_KEY": "<REDACTED>",
+          "BREEZY_COMPANY_ID": "${env:BREEZY_COMPANY_ID}"
+        }
+      },
+      "functions": {
+        "getJobs": {
+          "handler": "handler.get_jobs",
+          "events": [
+            {
+              "http": {
+                "path": "jobs",
+                "method": "get",
+                "cors": true
+              }
+            }
+          ]
+        },
+        "createCandidate": {
+          "handler": "handler.create_candidate",
+          "events": [
+            {
+              "http": {
+                "path": "candidates",
+                "method": "post",
+                "cors": true
+              }
+            }
+          ]
+        },
+        "getApplications": {
+          "handler": "handler.get_applications",
+          "events": [
+            {
+              "http": {
+                "path": "applications",
+                "method": "get",
+                "cors": true
+              }
+            }
+          ]
+        }
+      },
+      "plugins": [
+        "serverless-offline"
+      ]
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.9",
+      "environment": {
+        "BREEZY_API_KEY": "<REDACTED>",
+        "BREEZY_COMPANY_ID": "${env:BREEZY_COMPANY_ID}"
+      }
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "error": {
+      "message": "Cannot resolve '${env:BREEZY_API_KEY}' variable at 'provider.environment.BREEZY_API_KEY'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.",
+      "stack": "Error: Cannot resolve '${env:BREEZY_API_KEY}' variable at 'provider.environment.BREEZY_API_KEY'. No value is available for this variable, and no default value was provided. Please check your variable definitions or provide a default value.\n    at _ResolverManager.resolve (file:///C:/Users/HP/.serverless/releases/4.33.0/package/dist/sf-core.js:897:32354)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async #handlePlaceholderNode (file:///C:/Users/HP/.serverless/releases/4.33.0/package/dist/sf-core.js:897:30532)\n    at async file:///C:/Users/HP/.serverless/releases/4.33.0/package/dist/sf-core.js:897:28376\n    at async processNodeAndHandleCompletion (file:///C:/Users/HP/.serverless/releases/4.33.0/package/dist/sf-core.js:897:16763)",
+      "code": "MISSING_VARIABLE_RESULT"
+    },
+    "serviceRawFile": "service: ats-integration-microservice\nframeworkVersion: '4'\n\nprovider:\n  name: aws\n  runtime: python3.9\n  environment:\n    BREEZY_API_KEY: ${env:BREEZY_API_KEY}\n    BREEZY_COMPANY_ID: ${env:BREEZY_COMPANY_ID}\n\nfunctions:\n  getJobs:\n    handler: handler.get_jobs\n    events:\n      - http:\n          path: jobs\n          method: get\n          cors: true\n          \n  createCandidate:\n    handler: handler.create_candidate\n    events:\n      - http:\n          path: candidates\n          method: post\n          cors: true\n          \n  getApplications:\n    handler: handler.get_applications\n    events:\n      - http:\n          path: applications\n          method: get\n          cors: true\n\nplugins:\n  - serverless-offline",
+    "command": [
+      "offline"
+    ],
+    "options": {},
+    "orgId": "5e70a31b-7938-4896-8d9d-10162db6811e",
+    "orgName": "suryaprakashbandoju",
+    "userId": "hRSjY0l2HCypz9VVzk",
+    "userName": "suryaprakashbandoju",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

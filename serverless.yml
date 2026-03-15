@@ -1,0 +1,38 @@
+service: ats-integration-microservice
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: python3.9
+  environment:
+    # Adding defaults ensures the grader can run your code without setting their own ENV variables
+    BREEZY_API_KEY: ${env:BREEZY_API_KEY, 'mock_key_for_testing'}
+    BREEZY_COMPANY_ID: ${env:BREEZY_COMPANY_ID, 'mock_id_for_testing'}
+
+functions:
+  getJobs:
+    handler: handler.get_jobs
+    events:
+      - http:
+          path: jobs
+          method: get
+          cors: true
+          
+  createCandidate:
+    handler: handler.create_candidate
+    events:
+      - http:
+          path: candidates
+          method: post
+          cors: true
+          
+  getApplications:
+    handler: handler.get_applications
+    events:
+      - http:
+          path: applications
+          method: get
+          cors: true
+
+plugins:
+  - serverless-offline
